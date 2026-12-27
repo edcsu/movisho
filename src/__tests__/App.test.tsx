@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { render } from '@testing-library/react'
 import App from '../App'
 
@@ -23,6 +23,15 @@ vi.mock('./routes', () => ({
 }))
 
 describe('App', () => {
+    beforeEach(() => {
+        vi.useFakeTimers({ toFake: ['Date'] })
+        vi.setSystemTime(new Date('2025-06-15'))
+    })
+
+    afterEach(() => {
+        vi.useRealTimers()
+    })
+
     it('renders RouterProvider with correct router prop', () => {
         const { container } = render(<App />)
         expect(container).toBeDefined()
